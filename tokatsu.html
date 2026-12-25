@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>糖活プレゼント｜Ananta</title>
+<style>
+body{margin:0;background:#F6F1E7;color:#1C2A4A;font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center}
+.box{padding:32px 24px;max-width:360px}
+h1{font-family:"Hiragino Mincho ProN",serif;font-size:22px;margin:0 0 16px}
+p{font-size:15px;line-height:1.8;margin:0 0 20px}
+a.btn{display:inline-block;background:#06C755;color:#fff;text-decoration:none;padding:14px 28px;border-radius:999px;font-weight:bold}
+.gold{color:#B08D48;letter-spacing:.2em;font-size:13px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="gold">Ananta</div>
+  <h1 id="ttl">糖活プレゼント</h1>
+  <p id="msg">読み込んでいます…</p>
+  <div id="alt" style="display:none"><a class="btn" href="https://line.me/R/oaMessage/%40284ynofy/?%E7%B3%96%E6%B4%BB%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%A0">LINEで受け取る</a></div>
+</div>
+<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script>
+const LIFF_ID = new URLSearchParams(location.search).get('id') || '2009800795-5GZjv45E';
+const msg = document.getElementById('msg'), alt = document.getElementById('alt');
+function fallback(t){ msg.textContent = t; alt.style.display = 'block'; }
+(async () => {
+  try {
+    await liff.init({ liffId: LIFF_ID });
+    if (!liff.isInClient()) { fallback('下のボタンからLINEを開き、送信を押すとプレゼントが届きます。'); return; }
+    if (!liff.isLoggedIn()) { liff.login(); return; }
+    await liff.sendMessages([{ type: 'text', text: '糖活プログラム' }]);
+    msg.textContent = 'プレゼントをLINEのトークにお送りしました。';
+    setTimeout(() => liff.closeWindow(), 1500);
+  } catch (e) {
+    fallback('うまく送れませんでした。下のボタンからLINEを開き、送信を押すとプレゼントが届きます。');
+  }
+})();
+</script>
+</body>
+</html>
